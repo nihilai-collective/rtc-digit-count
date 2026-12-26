@@ -39,7 +39,7 @@ def parse_csv(path: str):
 
 def throughput_col(df):
     for col in df.columns:
-        if "throughput" in col.lower() and "mb" in col.lower():
+        if "throughput" in col.lower() and ("mb" in col.lower() or "mib" in col.lower()):
             return col
     return None
 
@@ -77,8 +77,8 @@ def plot_results(df, test_name, op, out_path, is_cumulative=False):
         label_metric = "%"
     else:
         speeds       = df[t_col].tolist()
-        y_label      = "Result Speed (MB/s)"
-        label_metric = "MB/s"
+        y_label      = "Result Speed (MiB/s)"
+        label_metric = "MiB/s"
 
     libraries     = df["Library"].tolist()
     num_libraries = len(libraries)
